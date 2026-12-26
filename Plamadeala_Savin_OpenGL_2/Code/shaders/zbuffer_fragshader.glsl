@@ -2,7 +2,7 @@
 
 out vec4 fColor;
 
-float near = 0.1;
+float near = 1.0; // must match the near plane in updateProjectTransform()
 float far  = 100.0;
 
 // implementation imported from

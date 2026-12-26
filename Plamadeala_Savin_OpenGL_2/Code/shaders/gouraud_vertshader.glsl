@@ -26,10 +26,11 @@ void main()
     gl_Position = projectionTransform * modelTransform * vec4(vertCoordinates_in, 1.0);
     textureCoordinates = textureCoordinates_in;
 
+    vec3 position = vec3(modelTransform * vec4(vertCoordinates_in, 1.0));
     vec3 N = normalize(normalTransform * vertNormal_in);
-    vec3 L = normalize(lightCoordinates - vertCoordinates_in);
-    vec3 R = reflect(-L, vertNormal_in);
-    vec3 V = normalize(-vertCoordinates_in);
+    vec3 L = normalize(lightCoordinates - position);
+    vec3 R = reflect(-L, N);
+    vec3 V = normalize(-position);
 
     float Ia = 1.0;
     float Id = 1.0;

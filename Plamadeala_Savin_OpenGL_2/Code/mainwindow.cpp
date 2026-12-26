@@ -80,7 +80,7 @@ void MainWindow::on_rotationLightY_sliderMoved(int position) {
 }
 
 void MainWindow::on_rotationLightZ_sliderMoved(int position) {
-    ui->mainView->setLightPosition(ui->rotationLightY->value(), ui->rotationLightY->value(), position);
+    ui->mainView->setLightPosition(ui->rotationLightX->value(), ui->rotationLightY->value(), position);
 }
 
 void MainWindow::on_resetLightPosition_clicked(bool checked) {

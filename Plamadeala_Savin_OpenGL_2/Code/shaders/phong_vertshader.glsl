@@ -21,7 +21,7 @@ out vec2 textureCoordinates;
 void main()
 {
     gl_Position = projectionTransform * modelTransform * vec4(vertCoordinates_in, 1.0);
-    vertCoordinates = vertCoordinates_in;
+    vertCoordinates = vec3(modelTransform * vec4(vertCoordinates_in, 1.0));
     textureCoordinates = textureCoordinates_in;
     vertNormal = normalize(normalTransform * vertNormal_in);
 }

@@ -36,6 +36,7 @@ MainView::MainView(QWidget *parent) : QOpenGLWidget(parent) {
  */
 MainView::~MainView() {
     qDebug() << "MainView destructor";
+    makeCurrent();
 
     glDeleteBuffers(1, &VBOCube);
     glDeleteVertexArrays(1, &VAOCube);
@@ -45,8 +46,6 @@ MainView::~MainView() {
 
     glDeleteBuffers(1, &VBOSphere);
     glDeleteVertexArrays(1, &VAOSphere);
-
-    makeCurrent();
 }
 
 // --- OpenGL initialization
