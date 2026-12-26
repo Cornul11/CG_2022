@@ -54,7 +54,7 @@ private:
         QVector2D texCoord;
 
         Vertex() : coord(), normal(), texCoord(){}
-        Vertex(QVector3D coords, QVector3D normal, QVector3D texc): coord(coords), normal(normal), texCoord(texc){}
+        Vertex(QVector3D coords, QVector3D normal, QVector2D texc): coord(coords), normal(normal), texCoord(texc){}
 
         bool operator==(const Vertex &other) const {
             if (other.coord != coord)

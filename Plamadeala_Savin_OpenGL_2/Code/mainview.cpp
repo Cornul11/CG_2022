@@ -135,8 +135,6 @@ void MainView::sendVertexData(std::vector<Vertex> cat) {
     makeCurrent();
 
     // Cat
-    Vertex localVertexArrayCat[cat.size()];
-    std::copy(cat.begin(), cat.end(), localVertexArrayCat);
 
     // Generate VAO
     glGenVertexArrays(1, &VAOCat);
@@ -147,7 +145,7 @@ void MainView::sendVertexData(std::vector<Vertex> cat) {
     glBindBuffer(GL_ARRAY_BUFFER, VBOCat);
 
     // Write the data to the buffer
-    glBufferData(GL_ARRAY_BUFFER, sizeof(localVertexArrayCat), localVertexArrayCat, GL_STATIC_DRAW);
+    glBufferData(GL_ARRAY_BUFFER, cat.size() * sizeof(Vertex), cat.data(), GL_STATIC_DRAW);
 
     // Telling the GPU the layout of the data
 

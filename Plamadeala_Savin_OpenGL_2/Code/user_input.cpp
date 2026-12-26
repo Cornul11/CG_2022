@@ -43,7 +43,7 @@ void MainView::mouseDoubleClickEvent(QMouseEvent *ev)
 // Triggered when moving the mouse inside the window (only when the mouse is clicked!)
 void MainView::mouseMoveEvent(QMouseEvent *ev)
 {
-    qDebug() << "x" << ev->x() << "y" << ev->y();
+    qDebug() << "x" << ev->position().x() << "y" << ev->position().y();
 
     update();
 }
@@ -70,7 +70,7 @@ void MainView::mouseReleaseEvent(QMouseEvent *ev)
 void MainView::wheelEvent(QWheelEvent *ev)
 {
     // Implement something
-    qDebug() << "Mouse wheel:" << ev->delta();
+    qDebug() << "Mouse wheel:" << ev->angleDelta().y();
 
     update();
 }

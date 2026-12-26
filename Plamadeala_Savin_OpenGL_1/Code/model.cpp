@@ -20,7 +20,7 @@ Model::Model(QString filename) {
             line = in.readLine();
             if (line.startsWith("#")) continue; // skip comments
 
-            tokens = line.split(" ", QString::SkipEmptyParts);
+            tokens = line.split(" ", Qt::SkipEmptyParts);
 
             // Switch depending on first element
             if (tokens[0] == "v") {
@@ -287,7 +287,7 @@ void Model::alignData() {
     for (int i = 0; i != indices.size(); ++i) {
         QVector3D v = vertices_indexed[indices[i]];
 
-        QVector3D n = QVector2D(0,0);
+        QVector3D n;
         if ( hNorms ) {
             n = norm[normal_indices[i]];
         }

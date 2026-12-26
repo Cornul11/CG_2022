@@ -157,12 +157,10 @@ void MainView::sendVertexData(std::vector<Vertex> sphere,
                               std::vector<Vertex> cube,
                               std::vector<Vertex> pyramid) {
     // CUBE
-    Vertex localVertexArrayCube[cube.size()];
-    std::copy(cube.begin(), cube.end(), localVertexArrayCube);
     // VBO
     glGenBuffers(1, &VBOCube);
     glBindBuffer(GL_ARRAY_BUFFER, VBOCube);
-    glBufferData(GL_ARRAY_BUFFER, sizeof(localVertexArrayCube), localVertexArrayCube, GL_STATIC_DRAW);
+    glBufferData(GL_ARRAY_BUFFER, cube.size() * sizeof(Vertex), cube.data(), GL_STATIC_DRAW);
     // VAO
     glGenVertexArrays(1, &VAOCube);
     glBindVertexArray(VAOCube);
@@ -174,12 +172,10 @@ void MainView::sendVertexData(std::vector<Vertex> sphere,
     glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, sizeof(Vertex), (GLvoid *) (3 * sizeof(GLfloat)));
 
     // PYRAMID
-    Vertex localVertexArrayPyramid[pyramid.size()];
-    std::copy(pyramid.begin(), pyramid.end(), localVertexArrayPyramid);
     // VBO
     glGenBuffers(1, &VBOPyramid);
     glBindBuffer(GL_ARRAY_BUFFER, VBOPyramid);
-    glBufferData(GL_ARRAY_BUFFER, sizeof(localVertexArrayPyramid), localVertexArrayPyramid, GL_STATIC_DRAW);
+    glBufferData(GL_ARRAY_BUFFER, pyramid.size() * sizeof(Vertex), pyramid.data(), GL_STATIC_DRAW);
     // VAO
     glGenVertexArrays(1, &VAOPyramid);
     glBindVertexArray(VAOPyramid);
@@ -191,12 +187,10 @@ void MainView::sendVertexData(std::vector<Vertex> sphere,
     glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, sizeof(Vertex), (GLvoid *) (3 * sizeof(GLfloat)));
 
     // SPHERE
-    Vertex localVertexArraySphere[sphere.size()];
-    std::copy(sphere.begin(), sphere.end(), localVertexArraySphere);
     // VBO
     glGenBuffers(1, &VBOSphere);
     glBindBuffer(GL_ARRAY_BUFFER, VBOSphere);
-    glBufferData(GL_ARRAY_BUFFER, sizeof(localVertexArraySphere), localVertexArraySphere, GL_STATIC_DRAW);
+    glBufferData(GL_ARRAY_BUFFER, sphere.size() * sizeof(Vertex), sphere.data(), GL_STATIC_DRAW);
     // VAO
     glGenVertexArrays(1, &VAOSphere);
     glBindVertexArray(VAOSphere);
